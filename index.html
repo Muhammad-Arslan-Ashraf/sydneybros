@@ -1,0 +1,3134 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sydney Bros Barber Shop</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      *,
+      *::before,
+      *::after {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Outfit", sans-serif;
+      }
+      :root {
+        --orange: #f26a21;
+        --orange-hover: #ff7d35;
+        --green-dark: #072b1f;
+        --green-mid: #05452f;
+        --green-deep: #03291d;
+        --cream: #f7f3ec;
+        --gold: #f5a623;
+        --text-muted: #666;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        background: var(--cream);
+        color: #111;
+        overflow-x: hidden;
+      }
+      a {
+        text-decoration: none;
+      }
+      img {
+        width: 100%;
+        display: block;
+      }
+      .container {
+        width: 90%;
+        max-width: 1300px;
+        margin: auto;
+      }
+
+      /* ===== NAVBAR ===== */
+      .hero {
+        background:
+          linear-gradient(to right, rgba(0, 0, 0, 0.85), rgba(0, 55, 35, 0.85)),
+          url("https://images.unsplash.com/photo-1517832606299-7ae9b720a186?q=80&w=1400&auto=format&fit=crop");
+        background-size: cover;
+        background-position: center;
+        min-height: 100vh;
+        color: #fff;
+        position: relative;
+        overflow: hidden;
+      }
+      .sticky-nav {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 999;
+        transition:
+          background 0.4s ease,
+          box-shadow 0.4s ease,
+          padding 0.3s ease;
+      }
+      .sticky-nav .nav-inner {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 22px 5%;
+        transition: padding 0.3s ease;
+      }
+      .sticky-nav.scrolled {
+        background: rgba(3, 29, 20, 0.97);
+        backdrop-filter: blur(14px);
+        box-shadow: 0 4px 30px rgba(0, 0, 0, 0.4);
+      }
+      .sticky-nav.scrolled .nav-inner {
+        padding-top: 14px;
+        padding-bottom: 14px;
+      }
+      .logo {
+        font-size: 38px;
+        font-weight: 800;
+        color: #fff;
+        flex-shrink: 0;
+      }
+      .logo span {
+        color: #f7931a;
+      }
+      .nav-links {
+        display: flex;
+        gap: 35px;
+        list-style: none;
+      }
+      .nav-links a {
+        color: rgba(255, 255, 255, 0.75);
+        font-weight: 500;
+        font-size: 15px;
+        transition: 0.3s;
+        position: relative;
+        padding-bottom: 4px;
+      }
+      .nav-links a::after {
+        content: "";
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 0;
+        height: 2px;
+        background: var(--orange);
+        border-radius: 2px;
+        transition: width 0.3s ease;
+      }
+      .nav-links a:hover,
+      .nav-links a.active {
+        color: #fff;
+      }
+      .nav-links a:hover::after,
+      .nav-links a.active::after {
+        width: 100%;
+      }
+      .nav-links a.active {
+        color: var(--gold);
+        font-weight: 600;
+      }
+      .nav-links a.active::after {
+        background: var(--gold);
+      }
+      .hamburger {
+        display: none;
+        flex-direction: column;
+        gap: 5px;
+        cursor: pointer;
+        padding: 5px;
+        z-index: 200;
+      }
+      .hamburger span {
+        display: block;
+        width: 25px;
+        height: 2px;
+        background: #fff;
+        border-radius: 2px;
+        transition: 0.3s;
+      }
+      .hamburger.open span:nth-child(1) {
+        transform: translateY(7px) rotate(45deg);
+      }
+      .hamburger.open span:nth-child(2) {
+        opacity: 0;
+      }
+      .hamburger.open span:nth-child(3) {
+        transform: translateY(-7px) rotate(-45deg);
+      }
+      .mobile-nav {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        background: rgba(3, 41, 29, 0.98);
+        backdrop-filter: blur(10px);
+        padding: 90px 40px 50px;
+        z-index: 150;
+        flex-direction: column;
+        gap: 10px;
+        transform: translateY(-100%);
+        transition: transform 0.4s ease;
+      }
+      .mobile-nav.open {
+        transform: translateY(0);
+      }
+      .mobile-nav a {
+        color: rgba(255, 255, 255, 0.8);
+        font-size: 22px;
+        font-weight: 600;
+        padding: 14px 0;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        transition: 0.3s;
+      }
+      .mobile-nav a:hover,
+      .mobile-nav a.active {
+        color: var(--gold);
+        padding-left: 10px;
+      }
+      .mobile-nav .btn {
+        margin-top: 20px;
+        justify-content: center;
+        font-size: 17px;
+      }
+
+      /* ===== BTN ===== */
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 16px 28px;
+        background: var(--orange);
+        color: #fff;
+        border-radius: 14px;
+        font-weight: 600;
+        font-size: 15px;
+        transition: 0.3s;
+        border: none;
+        cursor: pointer;
+      }
+      .btn:hover {
+        background: var(--orange-hover);
+        transform: translateY(-2px);
+        box-shadow: 0 8px 25px rgba(242, 106, 33, 0.4);
+      }
+
+      /* ===== HERO CONTENT ===== */
+      .hero-content {
+        display: grid;
+        grid-template-columns: 1.1fr 1fr;
+        align-items: center;
+        gap: 60px;
+        padding-top: 40px;
+      }
+      .hero-text small {
+        color: var(--gold);
+        font-size: 13px;
+        letter-spacing: 2px;
+        font-weight: 700;
+        text-transform: uppercase;
+      }
+      .hero-text h1 {
+        font-size: 72px;
+        line-height: 1;
+        margin: 20px 0;
+        font-weight: 800;
+        text-transform: uppercase;
+      }
+      .hero-text h1 span {
+        color: #a5df75;
+      }
+      .hero-text p {
+        color: #ddd;
+        font-size: 18px;
+        line-height: 1.7;
+        max-width: 580px;
+        margin-bottom: 35px;
+      }
+      .hero-btns {
+        display: flex;
+        gap: 15px;
+        flex-wrap: wrap;
+        margin-bottom: 50px;
+      }
+      .outline-btn {
+        border: 1.5px solid rgba(255, 255, 255, 0.4);
+        background: transparent;
+      }
+      .outline-btn:hover {
+        background: #fff;
+        color: #111;
+        border-color: #fff;
+      }
+      .hero-info {
+        display: flex;
+        gap: 30px;
+        flex-wrap: wrap;
+      }
+      .info-box {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+      .info-box .icon-wrap {
+        width: 48px;
+        height: 48px;
+        background: rgba(255, 255, 255, 0.1);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+      }
+      .info-box .icon-wrap svg {
+        width: 22px;
+        height: 22px;
+        fill: var(--gold);
+      }
+      .info-box h4 {
+        font-size: 15px;
+        margin-bottom: 3px;
+      }
+      .info-box p {
+        font-size: 13px;
+        color: #bbb;
+      }
+      .hero-images {
+        position: relative;
+      }
+      .main-img {
+        border-radius: 50px;
+        overflow: hidden;
+        height: 600px;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+      }
+      .main-img img {
+        height: 100%;
+        object-fit: cover;
+      }
+      .small-card {
+        position: absolute;
+        right: -40px;
+        width: 220px;
+        border-radius: 30px;
+        overflow: hidden;
+        border: 5px solid rgba(255, 255, 255, 0.12);
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+      }
+      .small-card img {
+        height: 100%;
+        object-fit: cover;
+      }
+      .card-1 {
+        top: 20px;
+        height: 220px;
+      }
+      .card-2 {
+        bottom: 40px;
+        height: 220px;
+      }
+      .badge {
+        position: absolute;
+        bottom: 110px;
+        right: 110px;
+        width: 130px;
+        height: 130px;
+        background: #f5ecd8;
+        color: #111;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        font-weight: 800;
+        font-size: 13px;
+        line-height: 1.4;
+        border: 7px solid rgba(255, 255, 255, 0.15);
+      }
+
+      /* ===== SERVICES ===== */
+      .services {
+        padding: 110px 0;
+      }
+      .section-tag {
+        color: var(--orange);
+        text-transform: uppercase;
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: 2px;
+        margin-bottom: 12px;
+        display: block;
+      }
+      .services-grid {
+        display: grid;
+        grid-template-columns: 1fr repeat(4, 1fr);
+        gap: 22px;
+        align-items: start;
+      }
+      .service-left h2 {
+        font-size: 52px;
+        line-height: 1.1;
+        margin-bottom: 18px;
+        color: var(--green-dark);
+      }
+      .service-left p {
+        color: var(--text-muted);
+        line-height: 1.8;
+        margin-bottom: 30px;
+        font-size: 15px;
+      }
+      .service-card {
+        padding: 20px;
+        border-radius: 28px;
+        transition: 0.35s;
+      }
+      .service-card:hover {
+        transform: translateY(-8px);
+      }
+      .service-card img {
+        height: 220px;
+        object-fit: cover;
+        border-radius: 20px;
+        margin-bottom: 18px;
+      }
+      .service-card h3 {
+        margin-bottom: 8px;
+        color: var(--green-dark);
+        font-size: 18px;
+      }
+      .service-card p {
+        color: var(--text-muted);
+        line-height: 1.6;
+        font-size: 14px;
+      }
+      .bg1 {
+        background: #dfe8cf;
+      }
+      .bg2 {
+        background: #f7d9e3;
+      }
+      .bg3 {
+        background: #f8edb7;
+      }
+      .bg4 {
+        background: #e7ddf8;
+      }
+
+      /* ===== PRICING ===== */
+      .pricing {
+        padding-bottom: 110px;
+      }
+      .pricing-header {
+        text-align: center;
+        margin-bottom: 55px;
+      }
+      .pricing-header h2 {
+        font-size: 52px;
+        color: var(--green-dark);
+        line-height: 1.1;
+        margin-bottom: 14px;
+      }
+      .pricing-header p {
+        color: var(--text-muted);
+        font-size: 16px;
+        max-width: 520px;
+        margin: auto;
+        line-height: 1.7;
+      }
+      .pricing-grid {
+        display: grid;
+        grid-template-columns: repeat(6, 1fr);
+        gap: 28px;
+      }
+      .pricing-grid > .pricing-card:nth-child(1) {
+        grid-column: 1/3;
+      }
+      .pricing-grid > .pricing-card:nth-child(2) {
+        grid-column: 3/5;
+      }
+      .pricing-grid > .pricing-card:nth-child(3) {
+        grid-column: 5/7;
+      }
+      .pricing-grid > .pricing-card:nth-child(4) {
+        grid-column: 2/4;
+      }
+      .pricing-grid > .pricing-card:nth-child(5) {
+        grid-column: 4/6;
+      }
+      .pricing-card {
+        background: #fff;
+        border-radius: 28px;
+        padding: 38px 32px;
+        border: 2px solid transparent;
+        transition: 0.35s;
+        position: relative;
+        overflow: hidden;
+      }
+      .pricing-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 4px;
+        background: linear-gradient(to right, var(--orange), var(--gold));
+        opacity: 0;
+        transition: opacity 0.35s;
+      }
+      .pricing-card:hover {
+        border-color: var(--orange);
+        transform: translateY(-8px);
+        box-shadow: 0 20px 50px rgba(242, 106, 33, 0.15);
+      }
+      .pricing-card:hover::before {
+        opacity: 1;
+      }
+      .pricing-card.featured {
+        background: linear-gradient(
+          145deg,
+          var(--green-dark),
+          var(--green-mid)
+        );
+        color: #fff;
+        border-color: transparent;
+      }
+      .pricing-card.featured::before {
+        opacity: 1;
+      }
+      .featured-badge {
+        position: absolute;
+        top: 22px;
+        right: 22px;
+        background: var(--orange);
+        color: #fff;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 1px;
+        padding: 5px 12px;
+        border-radius: 20px;
+        text-transform: uppercase;
+      }
+      .pricing-icon {
+        width: 62px;
+        height: 62px;
+        border-radius: 18px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 22px;
+        background: var(--cream);
+        color: var(--orange);
+      }
+      .pricing-card.featured .pricing-icon {
+        background: rgba(255, 255, 255, 0.1);
+        color: var(--gold);
+      }
+      .pricing-card h3 {
+        font-size: 22px;
+        margin-bottom: 8px;
+        color: var(--green-dark);
+      }
+      .pricing-card.featured h3 {
+        color: #fff;
+      }
+      .pricing-duration {
+        font-size: 13px;
+        color: var(--text-muted);
+        margin-bottom: 22px;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+      .pricing-card.featured .pricing-duration {
+        color: rgba(255, 255, 255, 0.6);
+      }
+      .pricing-duration .dur-icon {
+        color: var(--orange);
+      }
+      .pricing-price {
+        display: flex;
+        align-items: flex-end;
+        gap: 6px;
+        margin-bottom: 28px;
+      }
+      .price-amount {
+        font-size: 58px;
+        font-weight: 800;
+        line-height: 1;
+        color: var(--green-dark);
+      }
+      .pricing-card.featured .price-amount {
+        color: #fff;
+      }
+      .price-currency {
+        font-size: 20px;
+        font-weight: 700;
+        color: var(--orange);
+        padding-bottom: 8px;
+      }
+      .price-unit {
+        font-size: 14px;
+        color: var(--text-muted);
+        padding-bottom: 10px;
+      }
+      .pricing-card.featured .price-unit {
+        color: rgba(255, 255, 255, 0.5);
+      }
+      .pricing-features {
+        list-style: none;
+        margin-bottom: 30px;
+      }
+      .pricing-features li {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 14px;
+        color: var(--text-muted);
+        padding: 9px 0;
+        border-bottom: 1px solid #f0ede8;
+      }
+      .pricing-card.featured .pricing-features li {
+        color: rgba(255, 255, 255, 0.75);
+        border-bottom-color: rgba(255, 255, 255, 0.08);
+      }
+      .pricing-features li .check-icon {
+        color: var(--orange);
+        flex-shrink: 0;
+      }
+      .pricing-features li:last-child {
+        border-bottom: none;
+      }
+      .pricing-btn {
+        width: 100%;
+        justify-content: center;
+        border-radius: 12px;
+        padding: 15px;
+        font-size: 15px;
+      }
+      .pricing-btn-outline {
+        background: transparent;
+        border: 2px solid var(--orange);
+        color: var(--orange);
+      }
+      .pricing-btn-outline:hover {
+        background: var(--orange);
+        color: #fff;
+      }
+
+      /* ===== ABOUT ===== */
+      .about {
+        padding-bottom: 100px;
+      }
+      .about-wrapper {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 70px;
+        align-items: center;
+      }
+      .about-image {
+        position: relative;
+        border-radius: 35px;
+        overflow: hidden;
+      }
+      .about-image img {
+        height: 580px;
+        object-fit: cover;
+      }
+      .about-text h2 {
+        font-size: 54px;
+        line-height: 1.1;
+        color: var(--green-dark);
+        margin-bottom: 22px;
+      }
+      .about-text > p {
+        color: var(--text-muted);
+        line-height: 1.8;
+        margin-bottom: 35px;
+        font-size: 16px;
+      }
+      .features {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 28px;
+      }
+      .feature {
+        display: flex;
+        gap: 16px;
+      }
+      .feature .feat-icon {
+        width: 52px;
+        height: 52px;
+        border-radius: 50%;
+        background: var(--green-dark);
+        color: #fff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+      }
+      .feature h4 {
+        margin-bottom: 6px;
+        color: var(--green-dark);
+        font-size: 16px;
+      }
+      .feature p {
+        margin: 0;
+        font-size: 14px;
+        color: var(--text-muted);
+      }
+      .about-stats {
+        display: flex;
+        gap: 32px;
+        margin-bottom: 30px;
+      }
+      .about-stat {
+        display: flex;
+        flex-direction: column;
+      }
+      .stat-num {
+        font-size: 42px;
+        font-weight: 800;
+        color: var(--green-dark);
+        line-height: 1;
+      }
+      .stat-label {
+        font-size: 13px;
+        color: var(--text-muted);
+        margin-top: 4px;
+      }
+
+      /* ===== TESTIMONIAL ===== */
+      .testimonial {
+        padding-bottom: 100px;
+      }
+      .testimonial-wrapper {
+        background: linear-gradient(
+          to right,
+          var(--green-deep),
+          var(--green-mid)
+        );
+        padding: 50px;
+        border-radius: 35px;
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr 1fr;
+        gap: 25px;
+        color: #fff;
+      }
+      .testimonial-title small {
+        color: var(--gold);
+        font-size: 12px;
+        letter-spacing: 2px;
+        font-weight: 700;
+        text-transform: uppercase;
+      }
+      .testimonial-title h2 {
+        font-size: 46px;
+        line-height: 1.1;
+        margin-top: 14px;
+      }
+      .review-card {
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 22px;
+        padding: 28px;
+        transition: 0.3s;
+      }
+      .review-card:hover {
+        background: rgba(255, 255, 255, 0.08);
+        border-color: rgba(255, 255, 255, 0.15);
+      }
+      .stars {
+        color: #ffb400;
+        margin-bottom: 18px;
+        font-size: 14px;
+        display: flex;
+        gap: 3px;
+      }
+      .review-card p {
+        color: #ddd;
+        line-height: 1.7;
+        margin-bottom: 22px;
+        font-size: 15px;
+      }
+      .review-user {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+      .review-user img {
+        width: 52px;
+        height: 52px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 2px solid rgba(255, 255, 255, 0.15);
+      }
+      .review-user h4 {
+        font-size: 15px;
+        margin-bottom: 3px;
+      }
+      .review-user span {
+        font-size: 13px;
+        color: rgba(255, 255, 255, 0.5);
+      }
+
+      /* ===== CTA ===== */
+      .cta {
+        padding-bottom: 100px;
+      }
+      .cta-box {
+        background: #efe6d5;
+        border-radius: 35px;
+        padding: 45px 55px;
+        display: grid;
+        grid-template-columns: 1fr auto auto;
+        gap: 40px;
+        align-items: center;
+      }
+      .cta-box h2 {
+        font-size: 48px;
+        line-height: 1.1;
+        color: var(--green-dark);
+        margin-bottom: 12px;
+      }
+      .cta-box > div > p {
+        color: var(--text-muted);
+        line-height: 1.7;
+      }
+      .cta-info {
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+      }
+      .cta-item {
+        display: flex;
+        gap: 14px;
+        align-items: flex-start;
+      }
+      .cta-item .cta-ico {
+        color: var(--orange);
+        margin-top: 4px;
+        flex-shrink: 0;
+      }
+      .cta-item h4 {
+        margin-bottom: 4px;
+        font-size: 15px;
+        color: var(--green-dark);
+      }
+      .cta-item p {
+        font-size: 14px;
+        color: var(--text-muted);
+      }
+
+      /* ===== FOOTER ===== */
+      footer {
+        background: linear-gradient(to right, #011d14, #033526);
+        color: #fff;
+        padding: 70px 0 30px;
+      }
+      .footer-grid {
+        display: grid;
+        grid-template-columns: 1.5fr 1fr 1fr 1fr;
+        gap: 50px;
+        padding-bottom: 40px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      }
+      .footer-logo {
+        font-size: 40px;
+        font-weight: 800;
+        margin-bottom: 18px;
+      }
+      .footer-logo span {
+        color: #f7931a;
+      }
+      .footer-col p {
+        color: #ccc;
+        line-height: 1.8;
+        margin-bottom: 22px;
+        font-size: 15px;
+      }
+      .socials {
+        display: flex;
+        gap: 12px;
+      }
+      .socials a {
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #fff;
+        transition: 0.3s;
+      }
+      .socials a:hover {
+        background: var(--orange);
+        border-color: var(--orange);
+      }
+      .footer-col h3 {
+        margin-bottom: 22px;
+        font-size: 20px;
+      }
+      .footer-col ul {
+        list-style: none;
+      }
+      .footer-col ul li {
+        margin-bottom: 12px;
+      }
+      .footer-col ul li a {
+        color: #ccc;
+        transition: 0.3s;
+        font-size: 15px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .footer-col ul li a:hover {
+        color: var(--orange);
+        padding-left: 5px;
+      }
+      .footer-contact-icon {
+        color: var(--orange);
+        flex-shrink: 0;
+      }
+      .copyright {
+        text-align: center;
+        color: #888;
+        margin-top: 28px;
+        font-size: 14px;
+      }
+
+      /* ===== SCROLL TO TOP ===== */
+      #scrollTop {
+        position: fixed;
+        bottom: 30px;
+        right: 30px;
+        width: 48px;
+        height: 48px;
+        background: var(--orange);
+        color: #fff;
+        border: none;
+        border-radius: 50%;
+        font-size: 18px;
+        cursor: pointer;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        z-index: 999;
+        box-shadow: 0 6px 20px rgba(242, 106, 33, 0.4);
+        transition: 0.3s;
+      }
+      #scrollTop:hover {
+        transform: translateY(-3px);
+        background: var(--orange-hover);
+      }
+      #scrollTop.show {
+        display: flex;
+      }
+
+      /* ===== ANIMATIONS ===== */
+      @keyframes fadeUp {
+        from {
+          opacity: 0;
+          transform: translateY(30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      .animate {
+        opacity: 0;
+      }
+      .animate.visible {
+        animation: fadeUp 0.6s ease forwards;
+      }
+
+      /* ===== BOOKING MODAL ===== */
+      .modal-overlay {
+        position: fixed;
+        inset: 0;
+        background: rgba(3, 29, 20, 0.75);
+        backdrop-filter: blur(6px);
+        z-index: 2000;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.35s ease;
+      }
+      .modal-overlay.open {
+        opacity: 1;
+        pointer-events: all;
+      }
+      .modal-box {
+        background: #fff;
+        border-radius: 28px;
+        width: 100%;
+        max-width: 560px;
+        max-height: 90vh;
+        overflow-y: auto;
+        padding: 40px 38px 36px;
+        position: relative;
+        transform: translateY(30px) scale(0.97);
+        transition: transform 0.35s ease;
+        box-shadow: 0 30px 80px rgba(0, 0, 0, 0.3);
+      }
+      .modal-overlay.open .modal-box {
+        transform: translateY(0) scale(1);
+      }
+      .modal-close {
+        position: absolute;
+        top: 18px;
+        right: 18px;
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        background: var(--cream);
+        border: none;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #555;
+        transition: 0.2s;
+      }
+      .modal-close:hover {
+        background: #f0ede8;
+        color: #111;
+      }
+      .modal-logo {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 6px;
+      }
+      .modal-title {
+        font-size: 26px;
+        font-weight: 800;
+        color: var(--green-dark);
+        line-height: 1.1;
+      }
+      .modal-sub {
+        color: var(--text-muted);
+        font-size: 14px;
+        margin-bottom: 28px;
+        margin-top: 6px;
+      }
+      .modal-selected-service {
+        background: var(--cream);
+        border-radius: 12px;
+        padding: 10px 16px;
+        font-size: 14px;
+        color: var(--green-dark);
+        font-weight: 600;
+        margin-bottom: 22px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .modal-selected-service span {
+        color: var(--orange);
+      }
+      .form-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+        margin-bottom: 16px;
+      }
+      .form-group {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        margin-bottom: 16px;
+      }
+      .form-group label {
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--green-dark);
+        letter-spacing: 0.3px;
+      }
+      .form-group input,
+      .form-group select,
+      .form-group textarea {
+        padding: 12px 14px;
+        border: 1.5px solid #e0dbd2;
+        border-radius: 12px;
+        font-size: 14px;
+        font-family: "Outfit", sans-serif;
+        color: #111;
+        background: #fafaf8;
+        transition:
+          border-color 0.2s,
+          box-shadow 0.2s;
+        outline: none;
+        width: 100%;
+      }
+      .form-group input:focus,
+      .form-group select:focus,
+      .form-group textarea:focus {
+        border-color: var(--orange);
+        box-shadow: 0 0 0 3px rgba(242, 106, 33, 0.1);
+      }
+      .form-group textarea {
+        resize: vertical;
+        min-height: 80px;
+      }
+      .form-group select {
+        appearance: none;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23666' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+        background-repeat: no-repeat;
+        background-position: right 14px center;
+        padding-right: 38px;
+      }
+      .modal-divider {
+        height: 1px;
+        background: #f0ede8;
+        margin: 20px 0;
+      }
+      .modal-hours {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;
+        gap: 10px;
+        margin-bottom: 22px;
+      }
+      .hours-item {
+        background: var(--cream);
+        border-radius: 10px;
+        padding: 10px 12px;
+        font-size: 12px;
+        text-align: center;
+      }
+      .hours-item strong {
+        display: block;
+        color: var(--green-dark);
+        font-size: 13px;
+        margin-bottom: 2px;
+      }
+      .hours-item span {
+        color: var(--text-muted);
+      }
+      .modal-submit {
+        width: 100%;
+        padding: 16px;
+        background: var(--orange);
+        color: #fff;
+        border: none;
+        border-radius: 14px;
+        font-size: 16px;
+        font-weight: 700;
+        cursor: pointer;
+        font-family: "Outfit", sans-serif;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        transition: 0.3s;
+      }
+      .modal-submit:hover {
+        background: var(--orange-hover);
+        transform: translateY(-2px);
+        box-shadow: 0 8px 25px rgba(242, 106, 33, 0.35);
+      }
+      .modal-or {
+        text-align: center;
+        color: var(--text-muted);
+        font-size: 13px;
+        margin: 16px 0;
+      }
+      .modal-call {
+        width: 100%;
+        padding: 14px;
+        background: transparent;
+        border: 2px solid var(--green-dark);
+        color: var(--green-dark);
+        border-radius: 14px;
+        font-size: 15px;
+        font-weight: 600;
+        cursor: pointer;
+        font-family: "Outfit", sans-serif;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        transition: 0.3s;
+        text-decoration: none;
+      }
+      .modal-call:hover {
+        background: var(--green-dark);
+        color: #fff;
+      }
+      .modal-success {
+        display: none;
+        text-align: center;
+        padding: 20px 0;
+      }
+      .modal-success.show {
+        display: block;
+      }
+      .modal-form-content.hidden {
+        display: none;
+      }
+      .success-icon {
+        width: 70px;
+        height: 70px;
+        background: #d4edda;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 18px;
+      }
+      .success-icon svg {
+        color: #2e7d32;
+      }
+
+      /* ===== RESPONSIVE ===== */
+      @media (max-width: 1200px) {
+        .hero-content {
+          grid-template-columns: 1fr;
+          gap: 50px;
+        }
+        .hero-text h1 {
+          font-size: 60px;
+        }
+        .small-card {
+          display: none;
+        }
+        .badge {
+          right: 30px;
+        }
+        .services-grid {
+          grid-template-columns: 1fr 1fr;
+        }
+        .service-left {
+          grid-column: 1/-1;
+        }
+        .about-wrapper {
+          grid-template-columns: 1fr;
+        }
+        .about-image {
+          display: none;
+        }
+        .testimonial-wrapper {
+          grid-template-columns: 1fr 1fr;
+        }
+        .cta-box {
+          grid-template-columns: 1fr;
+          gap: 25px;
+        }
+        .footer-grid {
+          grid-template-columns: 1fr 1fr;
+          gap: 35px;
+        }
+        .pricing-grid {
+          grid-template-columns: 1fr 1fr !important;
+          max-width: 100%;
+        }
+        .pricing-grid > .pricing-card {
+          grid-column: auto !important;
+        }
+      }
+      @media (max-width: 900px) {
+        .nav-links,
+        nav > .btn {
+          display: none;
+        }
+        .hamburger {
+          display: flex;
+        }
+        .mobile-nav {
+          display: flex;
+        }
+        .hero-text h1 {
+          font-size: 50px;
+        }
+        .service-left h2,
+        .about-text h2,
+        .testimonial-title h2,
+        .cta-box h2,
+        .pricing-header h2 {
+          font-size: 40px;
+        }
+        .testimonial-wrapper {
+          padding: 35px 25px;
+          grid-template-columns: 1fr;
+        }
+        .cta-box {
+          padding: 35px 28px;
+        }
+        .pricing-grid {
+          grid-template-columns: 1fr !important;
+          max-width: 480px;
+          margin: 0 auto;
+        }
+        .modal-hours {
+          grid-template-columns: 1fr;
+        }
+      }
+      @media (max-width: 600px) {
+        .logo {
+          font-size: 28px;
+        }
+        .hero-text h1 {
+          font-size: 38px;
+        }
+        .hero-text p {
+          font-size: 16px;
+        }
+        .main-img {
+          height: 380px;
+        }
+        .services-grid {
+          grid-template-columns: 1fr;
+        }
+        .features {
+          grid-template-columns: 1fr;
+        }
+        .service-left h2,
+        .about-text h2,
+        .testimonial-title h2,
+        .cta-box h2,
+        .pricing-header h2 {
+          font-size: 34px;
+        }
+        .footer-grid {
+          grid-template-columns: 1fr;
+          gap: 30px;
+        }
+        .hero-info {
+          flex-direction: column;
+          gap: 18px;
+        }
+        .hero-btns {
+          flex-direction: column;
+        }
+        .hero-btns .btn {
+          width: 100%;
+          justify-content: center;
+        }
+        .price-amount {
+          font-size: 46px;
+        }
+        .testimonial-wrapper {
+          grid-template-columns: 1fr;
+          padding: 28px 20px;
+          gap: 18px;
+        }
+        .testimonial-title h2 {
+          font-size: 32px;
+        }
+        .form-row {
+          grid-template-columns: 1fr;
+        }
+        .modal-box {
+          padding: 28px 20px 24px;
+          border-radius: 20px;
+        }
+        .modal-title {
+          font-size: 22px;
+        }
+        .cta-box {
+          padding: 28px 20px;
+        }
+        .cta-box h2 {
+          font-size: 30px;
+        }
+        .about-stats {
+          gap: 20px;
+        }
+        .stat-num {
+          font-size: 34px;
+        }
+      }
+      @media (max-width: 400px) {
+        .hero-text h1 {
+          font-size: 32px;
+        }
+        .container {
+          width: 94%;
+        }
+        .modal-box {
+          padding: 22px 14px 20px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- BOOKING MODAL — placed BEFORE scripts so getElementById finds it -->
+    <div class="modal-overlay" id="bookingModal">
+      <div
+        class="modal-box"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="modalTitle"
+      >
+        <button class="modal-close" id="modalClose" aria-label="Close">
+          <svg
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+        <div class="modal-form-content" id="modalFormContent">
+          <div class="modal-logo">
+            <svg
+              width="22"
+              height="22"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="var(--orange)"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <rect x="3" y="4" width="18" height="18" rx="2" />
+              <line x1="16" y1="2" x2="16" y2="6" />
+              <line x1="8" y1="2" x2="8" y2="6" />
+              <line x1="3" y1="10" x2="21" y2="10" />
+            </svg>
+            <div id="modalTitle" class="modal-title">Book Appointment</div>
+          </div>
+          <p class="modal-sub">
+            Sydney Bro's Barber Shop · Walk-ins also welcome
+          </p>
+          <div
+            class="modal-selected-service"
+            id="modalSelectedService"
+            style="display: none"
+          >
+            <svg
+              width="14"
+              height="14"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="var(--orange)"
+              stroke-width="2.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <circle cx="6" cy="6" r="3" />
+              <circle cx="6" cy="18" r="3" />
+              <line x1="20" y1="4" x2="8.12" y2="15.88" />
+              <line x1="14.47" y1="14.48" x2="20" y2="20" />
+              <line x1="8.12" y1="8.12" x2="12" y2="12" />
+            </svg>
+            Service: <span id="modalServiceName">—</span>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="bkName">Full Name *</label
+              ><input
+                type="text"
+                id="bkName"
+                placeholder="e.g. James Smith"
+                required
+              />
+            </div>
+            <div class="form-group">
+              <label for="bkPhone">Phone Number *</label
+              ><input
+                type="tel"
+                id="bkPhone"
+                placeholder="04xx xxx xxx"
+                required
+              />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="bkDate">Preferred Date *</label
+              ><input type="date" id="bkDate" required />
+            </div>
+            <div class="form-group">
+              <label for="bkTime">Preferred Time *</label>
+              <select id="bkTime" required>
+                <option value="" disabled selected>Select time</option>
+                <option>07:30</option>
+                <option>08:00</option>
+                <option>08:30</option>
+                <option>09:00</option>
+                <option>09:30</option>
+                <option>10:00</option>
+                <option>10:30</option>
+                <option>11:00</option>
+                <option>11:30</option>
+                <option>12:00</option>
+                <option>12:30</option>
+                <option>13:00</option>
+                <option>13:30</option>
+                <option>14:00</option>
+                <option>14:30</option>
+                <option>15:00</option>
+                <option>15:30</option>
+                <option>16:00</option>
+                <option>16:30</option>
+                <option>17:00</option>
+                <option>17:30</option>
+                <option>18:00</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="bkService">Service *</label>
+            <select id="bkService" required>
+              <option value="" disabled selected>Choose a service</option>
+              <option value="Crew Cut — $18">Crew Cut — $18</option>
+              <option value="Style Cut — $35">Style Cut — $35</option>
+              <option value="Zero Fade — $40">Zero Fade — $40</option>
+              <option value="Skin Fade — $45">Skin Fade — $45</option>
+              <option value="Hot Towel Shave">
+                Hot Towel Shave — $5 add-on
+              </option>
+              <option value="Wash — $5">Wash — $5</option>
+              <option value="Wax / Style — from $10">
+                Wax / Style — from $10
+              </option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="bkLocation">Location *</label>
+            <select id="bkLocation" required>
+              <option value="" disabled selected>Choose location</option>
+              <option>K2, 2 Market St Sydney</option>
+              <option>102a Bathurst St Sydney</option>
+              <option>283 George St Sydney</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="bkNotes">Notes (optional)</label
+            ><textarea
+              id="bkNotes"
+              placeholder="Any special requests or style references..."
+            ></textarea>
+          </div>
+          <div class="modal-divider"></div>
+          <div class="modal-hours">
+            <div class="hours-item">
+              <strong>Mon – Fri</strong><span>7:30 – 18:30</span>
+            </div>
+            <div class="hours-item">
+              <strong>Saturday</strong><span>9:00 – 17:00</span>
+            </div>
+            <div class="hours-item">
+              <strong>Sunday</strong><span>10:00 – 17:00</span>
+            </div>
+          </div>
+          <button class="modal-submit" id="modalSubmit" type="button">
+            Confirm Booking
+            <svg
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <polyline points="20 6 9 17 4 12" />
+            </svg>
+          </button>
+          <div class="modal-or">or</div>
+          <a href="tel:+61452367110" class="modal-call">
+            <svg
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path
+                d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.61 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.6a16 16 0 0 0 6 6l.96-.96a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"
+              />
+            </svg>
+            Call 0452 367 110
+          </a>
+        </div>
+        <div class="modal-success" id="modalSuccess">
+          <div class="success-icon">
+            <svg
+              width="32"
+              height="32"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="#2e7d32"
+              stroke-width="2.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <polyline points="20 6 9 17 4 12" />
+            </svg>
+          </div>
+          <h3
+            style="
+              font-size: 24px;
+              color: var(--green-dark);
+              margin-bottom: 10px;
+            "
+          >
+            Booking Received!
+          </h3>
+          <p
+            style="
+              color: var(--text-muted);
+              line-height: 1.7;
+              margin-bottom: 8px;
+            "
+          >
+            Thanks <strong id="successName"></strong> — we'll confirm your
+            appointment via phone shortly.
+          </p>
+          <p
+            style="
+              color: var(--text-muted);
+              font-size: 14px;
+              margin-bottom: 28px;
+            "
+          >
+            Can't wait? Call us on
+            <a
+              href="tel:+61452367110"
+              style="color: var(--orange); font-weight: 600"
+              >0452 367 110</a
+            >
+          </p>
+          <button
+            class="modal-submit"
+            id="successClose"
+            type="button"
+            style="max-width: 220px; margin: 0 auto"
+          >
+            Done
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- MOBILE NAV -->
+    <div class="mobile-nav" id="mobileNav">
+      <a href="#home" class="active">Home</a>
+      <a href="#services">Services</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+      <a href="#" class="btn book-now-btn">
+        Book Appointment
+        <svg
+          width="16"
+          height="16"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+          <line x1="16" y1="2" x2="16" y2="6" />
+          <line x1="8" y1="2" x2="8" y2="6" />
+          <line x1="3" y1="10" x2="21" y2="10" />
+        </svg>
+      </a>
+    </div>
+
+    <!-- STICKY NAVBAR -->
+    <header class="sticky-nav" id="stickyNav">
+      <div class="nav-inner">
+        <div class="logo">
+          <img
+            src="/images/logo--nUuvPOh.jpg"
+            alt="Sydney Bros Barber Shop"
+            style="
+              height: 55px;
+              width: auto;
+              object-fit: contain;
+              display: block;
+            "
+          />
+        </div>
+        <ul class="nav-links">
+          <li><a href="#home" class="active">Home</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#pricing">Pricing</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+        <a href="#" class="btn book-now-btn" id="navBtn">
+          Book Appointment
+          <svg
+            width="15"
+            height="15"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+            <line x1="16" y1="2" x2="16" y2="6" />
+            <line x1="8" y1="2" x2="8" y2="6" />
+            <line x1="3" y1="10" x2="21" y2="10" />
+          </svg>
+        </a>
+        <div class="hamburger" id="hamburger">
+          <span></span><span></span><span></span>
+        </div>
+      </div>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero" id="home">
+      <div class="container">
+        <div style="height: 85px"></div>
+        <div class="hero-content">
+          <div class="hero-text animate">
+            <small>SINCE 2014 · SYDNEY CBD · WALK-INS WELCOME</small>
+            <h1>SHARP CUTS. <span>SHARPER ATTITUDE.</span></h1>
+            <p>
+              A no-nonsense barbershop for men who care how they walk into a
+              room. Six chairs, zero fuss, all blade. Est. 2014 on Clarence
+              Street — now three Sydney locations.
+            </p>
+            <div class="hero-btns">
+              <a href="#" class="btn book-now-btn">Book Appointment</a>
+              <a href="#services" class="btn outline-btn">View Services</a>
+            </div>
+            <div class="hero-info">
+              <div class="info-box">
+                <div class="icon-wrap">
+                  <svg viewBox="0 0 24 24" fill="var(--gold)">
+                    <path
+                      d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"
+                    />
+                  </svg>
+                </div>
+                <div>
+                  <h4>4.9 Star Rating</h4>
+                  <p>Google Reviews</p>
+                </div>
+              </div>
+              <div class="info-box">
+                <div class="icon-wrap">
+                  <svg viewBox="0 0 24 24" fill="var(--gold)">
+                    <path
+                      d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"
+                    />
+                  </svg>
+                </div>
+                <div>
+                  <h4>6 Master Barbers</h4>
+                  <p>40 Years Combined XP</p>
+                </div>
+              </div>
+              <div class="info-box">
+                <div class="icon-wrap">
+                  <svg viewBox="0 0 24 24" fill="var(--gold)">
+                    <path
+                      d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"
+                    />
+                  </svg>
+                </div>
+                <div>
+                  <h4>3 Locations</h4>
+                  <p>Sydney CBD</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="hero-images animate" style="animation-delay: 0.2s">
+            <div class="main-img">
+              <img src="./images/wydneybros.png" alt="Barber at work" />
+            </div>
+            <div class="small-card card-1">
+              <img src="./images/sydneybro.png" alt="Barber at work" />
+            </div>
+            <div class="small-card card-2">
+              <img src="./images/sydbros5.png" alt="Barber at work" />
+            </div>
+            <div class="badge">100%<br />Satisfaction<br />Guarantee</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section class="services" id="services">
+      <div class="container">
+        <div class="services-grid">
+          <div class="service-left animate">
+            <span class="section-tag">OUR SERVICES</span>
+            <h2>Crafted For Your Best Look</h2>
+            <p>
+              We blend traditional barbering techniques with modern styling to
+              deliver a premium grooming experience you'll keep coming back to.
+            </p>
+            <a href="#pricing" class="btn">Explore Pricing</a>
+          </div>
+          <div class="service-card bg1 animate">
+            <img
+              src="https://images.unsplash.com/photo-1567894340315-735d7c361db0?q=80&w=1200&auto=format&fit=crop"
+              alt="Haircuts"
+            />
+            <h3>Haircuts</h3>
+            <p>
+              Classic or modern cuts tailored to your face shape and personal
+              style.
+            </p>
+          </div>
+          <div class="service-card bg2 animate" style="animation-delay: 0.1s">
+            <img
+              src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?q=80&w=1200&auto=format&fit=crop"
+              alt="Skin Fades"
+            />
+            <h3>Skin Fades</h3>
+            <p>
+              Razor-sharp fades blended to perfection — clean, precise and fresh
+              every time.
+            </p>
+          </div>
+          <div class="service-card bg3 animate" style="animation-delay: 0.2s">
+            <img
+              src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=1200&auto=format&fit=crop"
+              alt="Beard Trims"
+            />
+            <h3>Beard Trims</h3>
+            <p>
+              Expert beard shaping and grooming to keep you looking sharp and
+              well-groomed.
+            </p>
+          </div>
+          <div class="service-card bg4 animate" style="animation-delay: 0.3s">
+            <img
+              src="https://images.unsplash.com/photo-1521119989659-a83eee488004?q=80&w=1200&auto=format&fit=crop"
+              alt="Hot Towel Shaves"
+            />
+            <h3>Hot Towel Shaves</h3>
+            <p>
+              A classic luxury shave experience with hot towels, premium lather
+              and straight razor finish.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRICING -->
+    <section class="pricing" id="pricing">
+      <div class="container">
+        <div class="pricing-header animate">
+          <span class="section-tag">THE MENU — PICK YOUR POISON</span>
+          <h2>Honest Prices. No Surprises.</h2>
+          <p>
+            No hidden fees, no surprises. Just premium barbering at honest
+            prices that respect your budget and your time.
+          </p>
+        </div>
+        <div class="pricing-grid">
+          <!-- Crew Cut -->
+          <div class="pricing-card animate">
+            <div class="pricing-icon">
+              <svg
+                width="26"
+                height="26"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <circle cx="6" cy="6" r="3" />
+                <circle cx="6" cy="18" r="3" />
+                <line x1="20" y1="4" x2="8.12" y2="15.88" />
+                <line x1="14.47" y1="14.48" x2="20" y2="20" />
+                <line x1="8.12" y1="8.12" x2="12" y2="12" />
+              </svg>
+            </div>
+            <h3>Crew Cut</h3>
+            <div class="pricing-duration">
+              <svg
+                class="dur-icon"
+                width="13"
+                height="13"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <circle cx="12" cy="12" r="10" />
+                <polyline points="12 6 12 12 16 14" /></svg
+              >Clean, classic clipper cut
+            </div>
+            <div class="pricing-price">
+              <span class="price-currency">$</span
+              ><span class="price-amount">18</span
+              ><span class="price-unit">AUD</span>
+            </div>
+            <ul class="pricing-features">
+              <li>
+                <svg
+                  class="check-icon"
+                  width="13"
+                  height="13"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="var(--orange)"
+                  stroke-width="2.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <polyline points="20 6 9 17 4 12" /></svg
+                >Clean clipper finish
+              </li>
+              <li>
+                <svg
+                  class="check-icon"
+                  width="13"
+                  height="13"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="var(--orange)"
+                  stroke-width="2.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <polyline points="20 6 9 17 4 12" /></svg
+                >Neck &amp; hairline cleanup
+              </li>
+              <li>
+                <svg
+                  class="check-icon"
+                  width="13"
+                  height="13"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="var(--orange)"
+                  stroke-width="2.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <polyline points="20 6 9 17 4 12" /></svg
+                >Style consultation
+              </li>
+              <li>
+                <svg
+                  class="check-icon"
+                  width="13"
+                  height="13"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="var(--orange)"
+                  stroke-width="2.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <polyline points="20 6 9 17 4 12" /></svg
+                >Walk-ins welcome
+              </li>
+            </ul>
+            <a href="#" class="btn pricing-btn pricing-btn-outline book-now-btn"
+              >Book Now</a
+            >
+          </div>
+          <!-- Skin Fade -->
+          <div
+            class="pricing-card featured animate"
+            style="animation-delay: 0.15s"
+          >
+            <div class="featured-badge">Most Popular</div>
+            <div class="pricing-icon">
+              <svg
+                width="26"
+                height="26"
+                viewBox="0 0 24 24"
+                fill="currentColor"
+                stroke="none"
+              >
+                <path
+                  d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"
+                />
+              </svg>
+            </div>
+            <h3>Skin Fade</h3>
+            <div class="pricing-duration">
+              <svg
+                class="dur-icon"
+                width="13"
+                height="13"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <circle cx="12" cy="12" r="10" />
+                <polyline points="12 6 12 12 16 14" /></svg
+              >Bald-to-blend fade, sharp finish
+            </div>
+            <div class="pricing-price">
+              <span class="price-currency">$</span
+              ><span class="price-amount">45</span
+              ><span class="price-unit">AUD</span>
+            </div>
+            <ul class="pricing-features">
+              <li>
+                <svg
+                  class="check-icon"
+                  width="13"
+                  height="13"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="var(--orange)"
+                  stroke-width="2.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <polyline points="20 6 9 17 4 12" /></svg
+                >Bald-to-blend fade
+              </li>
+              <li>
+                <svg
+                  class="check-icon"
+                  width="13"
+                  height="13"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="var(--orange)"
+                  stroke-width="2.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <polyline points="20 6 9 17 4 12" /></svg
+                >Shape-up &amp; line-up
+              </li>
+              <li>
+                <svg
+                  class="check-icon"
+                  width="13"
+                  height="13"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="var(--orange)"
+                  stroke-width="2.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <polyline points="20 6 9 17 4 12" /></svg
+                >Hot towel finish
+              </li>
+              <li>
+                <svg
+                  class="check-icon"
+                  width="13"
+                  height="13"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="var(--orange)"
+                  stroke-width="2.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <polyline points="20 6 9 17 4 12" /></svg
+                >Premium product styling
+              </li>
+            </ul>
+            <a href="#" class="btn pricing-btn book-now-btn">Book Now</a>
+          </div>
+          <!-- Style Cut -->
+          <div class="pricing-card animate" style="animation-delay: 0.15s">
+            <div class="pricing-icon">
+              <svg
+                width="26"
+                height="26"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                <circle cx="12" cy="7" r="4" />
+              </svg>
+            </div>
+            <h3>Style Cut</h3>
+            <div class="pricing-duration">
+              <svg
+                class="dur-icon"
+                width="13"
+                height="13"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <circle cx="12" cy="12" r="10" />
+                <polyline points="12 6 12 12 16 14" /></svg
+              >Scissor work, tailored to you
+            </div>
+            <div class="pricing-price">
+              <span class="price-currency">$</span
+              ><span class="price-amount">35</span
+              ><span class="price-unit">AUD</span>
+            </div>
+            <ul class="pricing-features">
+              <li>
+                <svg
+                  class="check-icon"
+                  width="13"
+                  height="13"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="var(--orange)"
+                  stroke-width="2.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <polyline points="20 6 9 17 4 12" /></svg
+                >Full scissor styling
+              </li>
+              <li>
+                <svg
+                  class="check-icon"
+                  width="13"
+                  height="13"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="var(--orange)"
+                  stroke-width="2.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <polyline points="20 6 9 17 4 12" /></svg
+                >Tailored to face shape
+              </li>
+              <li>
+                <svg
+                  class="check-icon"
+                  width="13"
+                  height="13"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="var(--orange)"
+                  stroke-width="2.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <polyline points="20 6 9 17 4 12" /></svg
+                >Neck &amp; line cleanup
+              </li>
+              <li>
+                <svg
+                  class="check-icon"
+                  width="13"
+                  height="13"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="var(--orange)"
+                  stroke-width="2.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <polyline points="20 6 9 17 4 12" /></svg
+                >Grooming advice
+              </li>
+            </ul>
+            <a href="#" class="btn pricing-btn pricing-btn-outline book-now-btn"
+              >Book Now</a
+            >
+          </div>
+          <!-- Zero Fade -->
+          <div class="pricing-card animate" style="animation-delay: 0.2s">
+            <div class="pricing-icon">
+              <svg
+                width="26"
+                height="26"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <circle cx="6" cy="6" r="3" />
+                <circle cx="6" cy="18" r="3" />
+                <line x1="20" y1="4" x2="8.12" y2="15.88" />
+                <line x1="14.47" y1="14.48" x2="20" y2="20" />
+                <line x1="8.12" y1="8.12" x2="12" y2="12" />
+              </svg>
+            </div>
+            <h3>Zero Fade</h3>
+            <div class="pricing-duration">
+              <svg
+                class="dur-icon"
+                width="13"
+                height="13"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <circle cx="12" cy="12" r="10" />
+                <polyline points="12 6 12 12 16 14" /></svg
+              >Tight zero-blend &amp; shape-up
+            </div>
+            <div class="pricing-price">
+              <span class="price-currency">$</span
+              ><span class="price-amount">40</span
+              ><span class="price-unit">AUD</span>
+            </div>
+            <ul class="pricing-features">
+              <li>
+                <svg
+                  class="check-icon"
+                  width="13"
+                  height="13"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="var(--orange)"
+                  stroke-width="2.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <polyline points="20 6 9 17 4 12" /></svg
+                >Zero-blend fade
+              </li>
+              <li>
+                <svg
+                  class="check-icon"
+                  width="13"
+                  height="13"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="var(--orange)"
+                  stroke-width="2.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <polyline points="20 6 9 17 4 12" /></svg
+                >Shape-up included
+              </li>
+              <li>
+                <svg
+                  class="check-icon"
+                  width="13"
+                  height="13"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="var(--orange)"
+                  stroke-width="2.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <polyline points="20 6 9 17 4 12" /></svg
+                >Clean neckline
+              </li>
+              <li>
+                <svg
+                  class="check-icon"
+                  width="13"
+                  height="13"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="var(--orange)"
+                  stroke-width="2.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <polyline points="20 6 9 17 4 12" /></svg
+                >Finish product applied
+              </li>
+            </ul>
+            <a href="#" class="btn pricing-btn pricing-btn-outline book-now-btn"
+              >Book Now</a
+            >
+          </div>
+          <!-- Add-ons -->
+          <div class="pricing-card animate" style="animation-delay: 0.25s">
+            <div class="pricing-icon">
+              <svg
+                width="26"
+                height="26"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+              </svg>
+            </div>
+            <h3>Add-ons</h3>
+            <div class="pricing-duration">
+              <svg
+                class="dur-icon"
+                width="13"
+                height="13"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <circle cx="12" cy="12" r="10" />
+                <polyline points="12 6 12 12 16 14" /></svg
+              >Extras to complete the look
+            </div>
+            <div class="pricing-price">
+              <span class="price-currency">from $</span
+              ><span class="price-amount">5</span
+              ><span class="price-unit">AUD</span>
+            </div>
+            <ul class="pricing-features">
+              <li>
+                <svg
+                  class="check-icon"
+                  width="13"
+                  height="13"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="var(--orange)"
+                  stroke-width="2.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <polyline points="20 6 9 17 4 12" /></svg
+                >Wash — $5
+              </li>
+              <li>
+                <svg
+                  class="check-icon"
+                  width="13"
+                  height="13"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="var(--orange)"
+                  stroke-width="2.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <polyline points="20 6 9 17 4 12" /></svg
+                >Hot Towel — $5
+              </li>
+              <li>
+                <svg
+                  class="check-icon"
+                  width="13"
+                  height="13"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="var(--orange)"
+                  stroke-width="2.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <polyline points="20 6 9 17 4 12" /></svg
+                >Wax / Style — from $10
+              </li>
+              <li>
+                <svg
+                  class="check-icon"
+                  width="13"
+                  height="13"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="var(--orange)"
+                  stroke-width="2.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <polyline points="20 6 9 17 4 12" /></svg
+                >Straight Razor finish
+              </li>
+            </ul>
+            <a href="#" class="btn pricing-btn pricing-btn-outline book-now-btn"
+              >Book Now</a
+            >
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="about" id="about">
+      <div class="container">
+        <div class="about-wrapper">
+          <div
+            class="about-image animate"
+            style="position: relative; overflow: hidden; border-radius: 20px"
+          >
+            <video
+              autoplay
+              muted
+              loop
+              playsinline
+              style="
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                display: block;
+                border-radius: 20px;
+              "
+            >
+              <source src="./images/videoplayback.mp4" type="video/mp4" />
+            </video>
+          </div>
+          <div class="about-text animate" style="animation-delay: 0.2s">
+            <span class="section-tag">WHY CHOOSE US</span>
+            <h2>Old-School Craft. New-School Edge.</h2>
+            <p>
+              Ironhand opened Sydney Bro's on a quiet corner with one rule:
+              every cut leaves the chair sharper than it came in. A decade
+              later, that hasn't changed. Six barbers. Forty years of combined
+              experience. One stupidly good playlist.
+            </p>
+            <div class="about-stats">
+              <div class="about-stat">
+                <span class="stat-num">10+</span
+                ><span class="stat-label">Years cutting</span>
+              </div>
+              <div class="about-stat">
+                <span class="stat-num">6</span
+                ><span class="stat-label">Master barbers</span>
+              </div>
+              <div class="about-stat">
+                <span class="stat-num">4.9</span
+                ><span class="stat-label">Google rating</span>
+              </div>
+            </div>
+            <div class="features">
+              <div class="feature">
+                <div class="feat-icon">
+                  <svg
+                    width="20"
+                    height="20"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="white"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <circle cx="6" cy="6" r="3" />
+                    <circle cx="6" cy="18" r="3" />
+                    <line x1="20" y1="4" x2="8.12" y2="15.88" />
+                    <line x1="14.47" y1="14.48" x2="20" y2="20" />
+                    <line x1="8.12" y1="8.12" x2="12" y2="12" />
+                  </svg>
+                </div>
+                <div>
+                  <h4>Skilled Barbers</h4>
+                  <p>
+                    Experienced professionals who truly care about your look.
+                  </p>
+                </div>
+              </div>
+              <div class="feature">
+                <div class="feat-icon">
+                  <svg
+                    width="20"
+                    height="20"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="white"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                    <path
+                      d="M9.5 10a2.5 2.5 0 0 1 5 0c0 1.5-2.5 3-2.5 3s-2.5-1.5-2.5-3z"
+                    />
+                  </svg>
+                </div>
+                <div>
+                  <h4>Hygiene First</h4>
+                  <p>
+                    Sterilised tools and a spotless environment every visit.
+                  </p>
+                </div>
+              </div>
+              <div class="feature">
+                <div class="feat-icon">
+                  <svg
+                    width="20"
+                    height="20"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="white"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z" />
+                  </svg>
+                </div>
+                <div>
+                  <h4>Premium Products</h4>
+                  <p>We only use top-tier grooming products on your hair.</p>
+                </div>
+              </div>
+              <div class="feature">
+                <div class="feat-icon">
+                  <svg
+                    width="20"
+                    height="20"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="white"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <circle cx="12" cy="12" r="10" />
+                    <polyline points="12 6 12 12 16 14" />
+                  </svg>
+                </div>
+                <div>
+                  <h4>On-Time Service</h4>
+                  <p>Your time matters — we're always punctual and prepared.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TESTIMONIAL -->
+    <section class="testimonial" id="reviews">
+      <div class="container">
+        <div class="testimonial-wrapper">
+          <div class="testimonial-title animate">
+            <small>WHAT OUR CLIENTS SAY</small>
+            <h2>Trusted By Hundreds Of Men</h2>
+          </div>
+          <div class="review-card animate" style="animation-delay: 0.1s">
+            <div class="stars">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="#ffb400">
+                <path
+                  d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"
+                /></svg
+              ><svg width="14" height="14" viewBox="0 0 24 24" fill="#ffb400">
+                <path
+                  d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"
+                /></svg
+              ><svg width="14" height="14" viewBox="0 0 24 24" fill="#ffb400">
+                <path
+                  d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"
+                /></svg
+              ><svg width="14" height="14" viewBox="0 0 24 24" fill="#ffb400">
+                <path
+                  d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"
+                /></svg
+              ><svg width="14" height="14" viewBox="0 0 24 24" fill="#ffb400">
+                <path
+                  d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"
+                />
+              </svg>
+            </div>
+            <p>
+              Best barber shop in Sydney CBD! Great atmosphere and consistently
+              amazing cuts every single visit. Wouldn't go anywhere else.
+            </p>
+            <div class="review-user">
+              <img
+                src="https://randomuser.me/api/portraits/men/32.jpg"
+                alt="James T."
+              />
+              <div>
+                <h4>James T.</h4>
+                <span>Sydney CBD</span>
+              </div>
+            </div>
+          </div>
+          <div class="review-card animate" style="animation-delay: 0.2s">
+            <div class="stars">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="#ffb400">
+                <path
+                  d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"
+                /></svg
+              ><svg width="14" height="14" viewBox="0 0 24 24" fill="#ffb400">
+                <path
+                  d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"
+                /></svg
+              ><svg width="14" height="14" viewBox="0 0 24 24" fill="#ffb400">
+                <path
+                  d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"
+                /></svg
+              ><svg width="14" height="14" viewBox="0 0 24 24" fill="#ffb400">
+                <path
+                  d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"
+                /></svg
+              ><svg width="14" height="14" viewBox="0 0 24 24" fill="#ffb400">
+                <path
+                  d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"
+                />
+              </svg>
+            </div>
+            <p>
+              Jimmy gave me the cleanest fade I've ever had. The attention to
+              detail is unmatched. Highly recommended to everyone.
+            </p>
+            <div class="review-user">
+              <img
+                src="https://randomuser.me/api/portraits/men/45.jpg"
+                alt="Michael R."
+              />
+              <div>
+                <h4>Michael R.</h4>
+                <span>Barangaroo</span>
+              </div>
+            </div>
+          </div>
+          <div class="review-card animate" style="animation-delay: 0.3s">
+            <div class="stars">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="#ffb400">
+                <path
+                  d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"
+                /></svg
+              ><svg width="14" height="14" viewBox="0 0 24 24" fill="#ffb400">
+                <path
+                  d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"
+                /></svg
+              ><svg width="14" height="14" viewBox="0 0 24 24" fill="#ffb400">
+                <path
+                  d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"
+                /></svg
+              ><svg width="14" height="14" viewBox="0 0 24 24" fill="#ffb400">
+                <path
+                  d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"
+                /></svg
+              ><svg width="14" height="14" viewBox="0 0 24 24" fill="#ffb400">
+                <path
+                  d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"
+                />
+              </svg>
+            </div>
+            <p>
+              Walked in as a tourist and walked out looking sharp. Incredible
+              experience and the team made me feel right at home.
+            </p>
+            <div class="review-user">
+              <img
+                src="https://randomuser.me/api/portraits/men/22.jpg"
+                alt="Daniel K."
+              />
+              <div>
+                <h4>Daniel K.</h4>
+                <span>United Kingdom</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta" id="booking">
+      <div class="container">
+        <div class="cta-box animate">
+          <div>
+            <h2>Pull Up A Chair.</h2>
+            <p>
+              Walk-ins always welcome. Three Sydney locations — Market St,
+              Bathurst St, and George St. Call ahead to lock in your spot.
+            </p>
+          </div>
+          <div class="cta-info">
+            <div class="cta-item">
+              <svg
+                class="cta-ico"
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="var(--orange)"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <circle cx="12" cy="12" r="10" />
+                <polyline points="12 6 12 12 16 14" />
+              </svg>
+              <div>
+                <h4>Open 6 Days</h4>
+                <p>Mon–Fri 7:30–18:30 · Sat 9:00–17:00 · Sun 10:00–17:00</p>
+              </div>
+            </div>
+            <div class="cta-item">
+              <svg
+                class="cta-ico"
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="var(--orange)"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                <circle cx="12" cy="10" r="3" />
+              </svg>
+              <div>
+                <h4>Our Location</h4>
+                <p>K2 2 Market St · 102a Bathurst St · 283 George St</p>
+              </div>
+            </div>
+          </div>
+          <a href="tel:+61452367110" class="btn">
+            Call to Book
+            <svg
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path
+                d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.61 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.6a16 16 0 0 0 6 6l.96-.96a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"
+              />
+            </svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer id="contact">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-col">
+            <div class="footer-logo">
+              <img
+                style="width: 48px"
+                src="./images/logo--nUuvPOh.jpg"
+                alt="Sydney Bro's Barbershop Logo"
+              />
+            </div>
+            <p>
+              Premium barber shop in Sydney CBD offering modern cuts, clean
+              fades, beard trims and luxury grooming services.
+            </p>
+            <div class="socials">
+              <a href="#" aria-label="Facebook"
+                ><svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                >
+                  <path
+                    d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"
+                  /></svg
+              ></a>
+              <a href="#" aria-label="Instagram"
+                ><svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                  <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" /></svg
+              ></a>
+              <a href="#" aria-label="Twitter"
+                ><svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                >
+                  <path
+                    d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"
+                  /></svg
+              ></a>
+              <a href="#" aria-label="TikTok"
+                ><svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                >
+                  <path
+                    d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.69a8.18 8.18 0 0 0 4.78 1.52V6.75a4.85 4.85 0 0 1-1.01-.06z"
+                  /></svg
+              ></a>
+            </div>
+          </div>
+          <div class="footer-col">
+            <h3>Quick Links</h3>
+            <ul>
+              <li><a href="#home">Home</a></li>
+              <li><a href="#services">Services</a></li>
+              <li><a href="#pricing">Pricing</a></li>
+              <li><a href="#about">About Us</a></li>
+              <li><a href="#reviews">Reviews</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h3>Services</h3>
+            <ul>
+              <li><a href="#services">Crew Cut — $18</a></li>
+              <li><a href="#services">Style Cut — $35</a></li>
+              <li><a href="#pricing">Zero Fade — $40</a></li>
+              <li><a href="#pricing">Skin Fade — $45</a></li>
+              <li><a href="#pricing">Hot Towel Shaves</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h3>Contact Info</h3>
+            <ul>
+              <li>
+                <a
+                  href="https://maps.google.com/?q=2+Market+St+Sydney"
+                  target="_blank"
+                  ><svg
+                    class="footer-contact-icon"
+                    width="15"
+                    height="15"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="var(--orange)"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                    <circle cx="12" cy="10" r="3" /></svg
+                  >K2 2 Market St · 102a Bathurst St · 283 George St</a
+                >
+              </li>
+              <li>
+                <a href="tel:+61452367110"
+                  ><svg
+                    class="footer-contact-icon"
+                    width="15"
+                    height="15"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="var(--orange)"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path
+                      d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.61 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.6a16 16 0 0 0 6 6l.96-.96a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"
+                    /></svg
+                  >0452 367 110</a
+                >
+              </li>
+              <li>
+                <a href="mailto:sydneybrosbarbershop@gmail.com"
+                  ><svg
+                    class="footer-contact-icon"
+                    width="15"
+                    height="15"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="var(--orange)"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path
+                      d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"
+                    />
+                    <polyline points="22,6 12,13 2,6" /></svg
+                  >sydneybrosbarbershop@gmail.com</a
+                >
+              </li>
+              <li
+                style="
+                  color: #ccc;
+                  font-size: 14px;
+                  margin-top: 8px;
+                  display: flex;
+                  align-items: center;
+                  gap: 8px;
+                "
+              >
+                <svg
+                  width="15"
+                  height="15"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="var(--orange)"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <circle cx="12" cy="12" r="10" />
+                  <polyline points="12 6 12 12 16 14" /></svg
+                >Mon–Sat · 9am – 7pm
+              </li>
+            </ul>
+          </div>
+        </div>
+        <div class="copyright">
+          © 2026 Sydney Bro's Barber Shop — Cut sharp. Live sharper.
+        </div>
+      </div>
+    </footer>
+
+    <!-- SCROLL TO TOP -->
+    <button id="scrollTop" aria-label="Scroll to top">
+      <svg
+        width="18"
+        height="18"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <polyline points="18 15 12 9 6 15" />
+      </svg>
+    </button>
+
+    <script>
+      // Sticky nav
+      const stickyNav = document.getElementById("stickyNav");
+      window.addEventListener("scroll", () => {
+        stickyNav.classList.toggle("scrolled", window.scrollY > 10);
+      });
+
+      // Hamburger
+      const hamburger = document.getElementById("hamburger");
+      const mobileNav = document.getElementById("mobileNav");
+      const navBtn = document.getElementById("navBtn");
+      hamburger.addEventListener("click", () => {
+        hamburger.classList.toggle("open");
+        mobileNav.classList.toggle("open");
+        document.body.style.overflow = mobileNav.classList.contains("open")
+          ? "hidden"
+          : "";
+      });
+      mobileNav.querySelectorAll("a").forEach((link) => {
+        link.addEventListener("click", () => {
+          hamburger.classList.remove("open");
+          mobileNav.classList.remove("open");
+          document.body.style.overflow = "";
+        });
+      });
+      function checkNavBtn() {
+        navBtn.style.display =
+          window.innerWidth <= 900 ? "none" : "inline-flex";
+      }
+      checkNavBtn();
+      window.addEventListener("resize", checkNavBtn);
+
+      // Active nav
+      const sections = document.querySelectorAll("section[id],footer[id]");
+      const desktopLinks = document.querySelectorAll(".nav-links a");
+      const mobileLinks = document.querySelectorAll(".mobile-nav a:not(.btn)");
+      const allNavLinks = [...desktopLinks, ...mobileLinks];
+      function setActiveByHash(hash) {
+        allNavLinks.forEach((l) => {
+          l.classList.remove("active");
+          if (l.getAttribute("href") === hash) l.classList.add("active");
+        });
+      }
+      allNavLinks.forEach((link) => {
+        link.addEventListener("click", () => {
+          setActiveByHash(link.getAttribute("href"));
+        });
+      });
+      function setActiveByScroll() {
+        let current = "#home";
+        const scrollY = window.scrollY + 100;
+        sections.forEach((s) => {
+          if (scrollY >= s.offsetTop) current = "#" + s.getAttribute("id");
+        });
+        setActiveByHash(current);
+      }
+      window.addEventListener("scroll", setActiveByScroll, { passive: true });
+      setActiveByScroll();
+
+      // Scroll to top
+      const scrollTopBtn = document.getElementById("scrollTop");
+      window.addEventListener(
+        "scroll",
+        () => {
+          scrollTopBtn.classList.toggle("show", window.scrollY > 400);
+        },
+        { passive: true },
+      );
+      scrollTopBtn.addEventListener("click", () =>
+        window.scrollTo({ top: 0, behavior: "smooth" }),
+      );
+
+      // Animations
+      const animEls = document.querySelectorAll(".animate");
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("visible");
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.12 },
+      );
+      animEls.forEach((el) => observer.observe(el));
+
+      // ===== BOOKING MODAL =====
+      const bookingModal = document.getElementById("bookingModal");
+      const modalClose = document.getElementById("modalClose");
+      const modalSubmit = document.getElementById("modalSubmit");
+      const modalFormContent = document.getElementById("modalFormContent");
+      const modalSuccess = document.getElementById("modalSuccess");
+      const successClose = document.getElementById("successClose");
+      const modalServiceName = document.getElementById("modalServiceName");
+      const modalSelectedService = document.getElementById(
+        "modalSelectedService",
+      );
+      const bkDateInput = document.getElementById("bkDate");
+
+      // Set min date
+      const today = new Date().toISOString().split("T")[0];
+      if (bkDateInput) bkDateInput.min = today;
+
+      function openModal(serviceName) {
+        bookingModal.classList.add("open");
+        document.body.style.overflow = "hidden";
+        if (serviceName) {
+          modalServiceName.textContent = serviceName;
+          modalSelectedService.style.display = "flex";
+          const sel = document.getElementById("bkService");
+          for (let i = 0; i < sel.options.length; i++) {
+            if (
+              sel.options[i].value
+                .toLowerCase()
+                .includes(
+                  serviceName.toLowerCase().split("—")[0].trim().toLowerCase(),
+                )
+            ) {
+              sel.selectedIndex = i;
+              break;
+            }
+          }
+        } else {
+          modalSelectedService.style.display = "none";
+        }
+        modalFormContent.classList.remove("hidden");
+        modalSuccess.classList.remove("show");
+      }
+
+      function closeModal() {
+        bookingModal.classList.remove("open");
+        document.body.style.overflow = "";
+      }
+
+      // ALL book-now buttons
+      document.querySelectorAll(".book-now-btn").forEach((btn) => {
+        btn.addEventListener("click", function (e) {
+          e.preventDefault();
+          const card = this.closest(".pricing-card");
+          let service = null;
+          if (card) {
+            const h3 = card.querySelector("h3");
+            const price = card.querySelector(".price-amount");
+            const prefix = card.querySelector(".price-currency");
+            if (h3)
+              service =
+                h3.textContent.trim() +
+                (price
+                  ? " — " +
+                    (prefix ? prefix.textContent : "$") +
+                    price.textContent
+                  : "");
+          }
+          openModal(service);
+        });
+      });
+
+      modalClose.addEventListener("click", closeModal);
+      bookingModal.addEventListener("click", function (e) {
+        if (e.target === bookingModal) closeModal();
+      });
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape") closeModal();
+      });
+
+      modalSubmit.addEventListener("click", function () {
+        const name = document.getElementById("bkName").value.trim();
+        const phone = document.getElementById("bkPhone").value.trim();
+        const date = document.getElementById("bkDate").value;
+        const time = document.getElementById("bkTime").value;
+        const service = document.getElementById("bkService").value;
+        const location = document.getElementById("bkLocation").value;
+        const fields = [
+          { val: name, el: document.getElementById("bkName") },
+          { val: phone, el: document.getElementById("bkPhone") },
+          { val: date, el: document.getElementById("bkDate") },
+          { val: time, el: document.getElementById("bkTime") },
+          { val: service, el: document.getElementById("bkService") },
+          { val: location, el: document.getElementById("bkLocation") },
+        ];
+        for (const f of fields) {
+          if (!f.val) {
+            f.el.style.borderColor = "#e74c3c";
+            f.el.focus();
+            f.el.addEventListener(
+              "input",
+              () => {
+                f.el.style.borderColor = "";
+              },
+              { once: true },
+            );
+            return;
+          }
+        }
+        document.getElementById("successName").textContent = name.split(" ")[0];
+        modalFormContent.classList.add("hidden");
+        modalSuccess.classList.add("show");
+      });
+
+      successClose.addEventListener("click", closeModal);
+    </script>
+  </body>
+</html>
